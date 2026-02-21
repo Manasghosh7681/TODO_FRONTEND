@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import {  useEffect, useState } from "react";
 import UpdateModal from "./Modal/UpdateModal";
 import { api, apipaths } from "../Config/api";
 
@@ -9,10 +9,13 @@ const ShowTask = ({ refresh }) => {
     const [id, setId] = useState()
     const [version,setVersion]=useState(0)
     
+    
     useEffect(() => {
+        const user=JSON.parse(localStorage.getItem('User'))
+        if(!user) return
         const fetchTask = async () => {
             try {
-                const res = await api.get(apipaths.showTask)
+                const res = await api.post(apipaths.showTask,{user})
                 if (res.data.success) {
                     setTask(res.data.data)
                 }

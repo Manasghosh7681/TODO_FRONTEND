@@ -3,9 +3,11 @@ import { Toaster } from './Toast/Toaster';
 import { api, apipaths } from '../Config/api';
 
 
-const AddTask = ({check}) => {
+
+const AddTask = ({ check }) => {
     const [task, setTask] = useState({ task: '', time: "" })
     const [showToast, setShowToast] = useState(false)
+
     const handleChange = (e) => {
         const { name, value } = e.target
 
@@ -17,14 +19,16 @@ const AddTask = ({check}) => {
 
     }
     const handleAdd = async () => {
+        const user = JSON.parse(localStorage.getItem('User'))
+        if (!user) return
         try {
-            const res = await api.post(apipaths.addTask, { task: task.task, time: task.time })
+            const res = await api.post(apipaths.addTask, { task: task.task, time: task.time, user })
             if (res.data.success) {
 
                 setShowToast(true)
-                
+
                 check()
-                   setTask({ task: '', time: '' });
+                setTask({ task: '', time: '' });
                 console.log("This is a time task", task.task, task.time)
             }
         } catch (err) {

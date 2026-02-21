@@ -1,16 +1,18 @@
-import {  useState } from "react";
+import { useState } from "react";
 import { AuthContext } from "./AuthContext";
 export const AuthContextProvider = ({ children }) => {
-    const [isAuthenticated,setIsAuthenticated] = useState(
+    const [isAuthenticated, setIsAuthenticated] = useState(
         !!sessionStorage.getItem('Authtoken')
     )
+    
 
-const login=()=>{
-    setIsAuthenticated(true)
-}
+    const login = () => {
+        setIsAuthenticated(true)
+        
+    }
 
     return (
-        <AuthContext.Provider value={{ isAuthenticated ,login}}>
+        <AuthContext.Provider value={{ isAuthenticated, login }}>
             {children}
         </AuthContext.Provider>
     )

@@ -75,6 +75,7 @@ const Forms = ({ handleRegister }) => {
                 <div className="mx-3">
                     <div className="form-label"  >Qualification</div>
                     <select className='form-select' value={state.Qualification} name='Qualification' onChange={(e) => { dispatch({ name: e.target.name, value: e.target.value }) }}>
+                        <option >--Select--</option>
                         <option value="ten">10th</option>
                         <option value="plusTwo">12th</option>
                         <option value="Graduation">Graduation</option>
